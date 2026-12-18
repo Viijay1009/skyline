@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Skyline design tokens ─────────────────────────
+   See DESIGN_SYSTEM.md. Primary teal bridges the logo's green→blue gradient;
+   champagne echoes the gold "SKYLINE" lettering at the hospital's reception. */
+@theme {
+  --color-teal-50: #eef8f7;
+  --color-teal-100: #e6f5f3;
+  --color-teal-200: #c3e6e2;
+  --color-teal-300: #8fd0ca;
+  --color-teal-500: #13a0a2;
+  --color-teal-600: #0b8d90;
+  --color-teal-700: #087f83;
+  --color-teal-800: #06676a;
+  --color-teal-900: #054f52;
+  --color-teal-950: #062a33;
+
+  --color-navy-600: #2a4a5e;
+  --color-navy-700: #1b3d52;
+  --color-navy-800: #102f43;
+  --color-navy-900: #0b2333;
+  --color-navy-950: #071824;
+
+  --color-aqua: #e6f5f3;
+  --color-mist: #f6f9fa;
+  --color-ivory: #fbf9f4;
+  --color-slate: #64748b;
+  --color-ink: #102f43;
+  --color-champagne: #d5b879;
+  --color-champagne-soft: #efe3c4;
+  --color-leaf: #7ab929;
+  --color-sky: #3c8dd1;
+  --color-line: #dfe8eb;
+
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-feature: 2rem;
+  --radius-hero: 3rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  /* Mother & child journey: the newly chosen stage's services settle in. */
+  --animate-stage-in: stage-in 400ms var(--ease-out-expo);
+  @keyframes stage-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --header-h: 5.25rem;
+  }
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-balance;
+    letter-spacing: -0.025em;
+  }
+  p { @apply text-pretty; }
+  ::selection { @apply bg-teal-700 text-white; }
+  :focus-visible {
+    outline: 2.5px solid var(--color-teal-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-champagne); }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-teal-700;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-current opacity-70;
+  }
+  .on-dark .eyebrow { @apply text-champagne; }
+  .display-xl {
+    @apply font-display font-semibold leading-[0.98] tracking-[-0.04em];
+    font-size: clamp(2.6rem, 1.4rem + 5.4vw, 6.75rem);
+  }
+  /* Home hero headline: Montserrat bold, sized to sit above the hospital photo. */
+  .hero-heading {
+    @apply font-display font-bold leading-[1.04] tracking-[-0.035em];
+    font-size: clamp(2.3rem, 1.4rem + 3vw, 4.25rem);
+  }
+  .hero-field {
+    background-color: var(--color-teal-950);
+    background-image:
+      radial-gradient(ellipse 70% 60% at 8% 100%, rgb(19 160 162 / 0.3), transparent 70%),
+      radial-gradient(ellipse 45% 40% at 95% 5%, rgb(213 184 121 / 0.14), transparent 70%);
+  }
+  /* Faint grid like cardiotocograph paper: major squares every 120px, minor every 24px. */
+  .monitor-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+      linear-gradient(to right, rgb(255 255 255 / 0.022) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.022) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 55%, black 35%, transparent 85%);
+  }
+  .display-lg {
+    @apply font-display font-semibold leading-[1.02] tracking-[-0.035em];
+    font-size: clamp(2.2rem, 1.35rem + 3.6vw, 4.75rem);
+  }
+  .display-md {
+    @apply font-display font-semibold leading-[1.08] tracking-[-0.03em];
+    font-size: clamp(1.85rem, 1.3rem + 2.1vw, 3.25rem);
+  }
+  .lede {
+    @apply text-lg leading-relaxed text-slate md:text-xl;
+  }
+  /* Accent phrase in headings: same face, brand colour only (set alongside, e.g. text-teal-700). */
+  .accent-serif {
+    @apply font-[inherit];
+  }
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hairline-list > * + * { @apply border-t border-line; }
+  .on-dark .hairline-list > * + * { @apply border-white/12; }
+}
+
+/* ───────────────────────── Motion gating ─────────────────────────
+   `js-motion` is added by an inline script before first paint (only when JS runs and the
+   visitor has not asked for reduced motion). It hides elements that GSAP will reveal, and
+   is removed again by a fail-safe timer so content can never stay hidden. */
+.js-motion [data-reveal],
+.js-motion [data-stagger] > *,
+.js-motion [data-hero-item] {
+  opacity: 0;
+}
+/* Hidden with visibility (not a transform) so GSAP never inherits a stale pixel offset. */
+.js-motion [data-text-reveal] {
+  visibility: hidden;
+}
+.js-motion [data-mask-reveal] {
+  clip-path: inset(100% 0 0 0);
+}
+
+/* Intro overlay: hidden unless the inline script decided to play it. */
+.intro-overlay { display: none; }
+html[data-intro="play"] .intro-overlay { display: block; }
+html[data-intro="play"] body { overflow: hidden; }
+/* Fail-safe: if the intro script never takes control, fade the overlay away. */
+html[data-intro="play"] .intro-overlay:not(.is-live) {
+  animation: intro-failsafe 0.6s ease 5s forwards;
+}
+@keyframes intro-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Before the intro component hydrates, fade the logo in with CSS so the screen is never blank. */
+html[data-intro="play"] .intro-overlay:not(.is-live) .intro-logo {
+  animation: intro-pre 0.9s ease 1.1s both;
+}
+@keyframes intro-pre {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
