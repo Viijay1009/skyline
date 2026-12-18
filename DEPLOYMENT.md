@@ -52,3 +52,22 @@ Then submit one real enquiry from the live site and confirm it arrives in the ho
 
 - The facility film (8.9 MB) is a static asset served from the CDN with `Cache-Control: immutable`. It has `preload="none"` and only downloads when its section scrolls into view; the hero has no images or video, so its largest paint is the headline text.
 - All pages are statically prerendered. Only `/api/appointments` runs as a function.
+
+## Any Node.js host (cPanel Node app, VPS, Docker)
+
+`next.config.ts` sets `output: "standalone"`, so `npm run build` also produces a self-contained server in `.next/standalone`. Vercel ignores this and deploys as usual.
+
+To package it:
+
+```bash
+npm run build
+rm -rf dist && mkdir -p dist/skyline-site/.next
+cp -r .next/standalone/. dist/skyline-site/
+cp -r .next/static dist/skyline-site/.next/static
+cp -r public dist/skyline-site/public
+cp .env.example dist/skyline-site/
+# Windows: use the built-in tar so the hidden .next folder and forward-slash paths are kept
+tar -a -c -f dist/skyline-site-build.zip -C dist skyline-site
+```
+
+On the server (Node.js 20+): unzip, create `.env` from `.env.example`, then `node server.js` (port 3000, or `PORT=…`). Keep it running with pm2 or the host's Node.js app manager, behind HTTPS. Do not use PowerShell's `Compress-Archive`: it drops the `.next` folder.

@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Source references for AI image work (includes licensed stock used only as a layout guide)
 /media-source/
+
+# packaged builds
+/dist/
