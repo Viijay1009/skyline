@@ -1,21 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Baby } from "lucide-react";
 import { site } from "@/lib/data/site";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ImageMaskReveal } from "@/components/motion/ImageMaskReveal";
-import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
 import { FacilityFilm } from "@/components/home/FacilityFilm";
 import { AtAGlance } from "@/components/home/AtAGlance";
 import { buttonVariants } from "@/components/ui/button";
 
-/** Brief for the photo that replaces the placeholder (also in IMAGE_REPLACEMENT_PROMPTS.md). */
+/**
+ * AI-enhanced photograph of the real building, made from media-source/hospital-exterior-reference.jpg
+ * (see IMAGE_REPLACEMENT_PROMPTS.md, section 0). The generator invented a phone number and a logo
+ * tagline on the signs; both were painted out, so check any re-export against the real signage.
+ */
 const WHO_WE_ARE_IMAGE = {
+  src: "/images/site/hospital-front.webp",
   width: 1200,
   height: 1500,
-  alt: "A calm maternity room at Skyline Healthcare in morning light",
-  prompt:
-    "Real photograph, taken on site: a Skyline maternity room in soft morning light — made bed with ivory linen, a newborn cot beside it, window light, teal and ivory tones, uncluttered. No identifiable patients. Vertical 4:5, WebP.",
+  alt: "The front of the Skyline Healthcare building in Kolathur, Chennai",
 };
 
 /**
@@ -56,7 +59,14 @@ export function IntroStatement() {
 
         <div className="mt-16 grid items-center gap-10 md:mt-24 md:grid-cols-12 lg:gap-16">
           <ImageMaskReveal className="md:col-span-5" direction="up">
-            <ImagePlaceholder {...WHO_WE_ARE_IMAGE} className="w-full rounded-[1.75rem] rounded-tl-[5rem] lg:rounded-[2rem] lg:rounded-tl-[6rem]" />
+            <Image
+              src={WHO_WE_ARE_IMAGE.src}
+              alt={WHO_WE_ARE_IMAGE.alt}
+              width={WHO_WE_ARE_IMAGE.width}
+              height={WHO_WE_ARE_IMAGE.height}
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="h-auto w-full rounded-[1.75rem] rounded-tl-[5rem] object-cover lg:rounded-[2rem] lg:rounded-tl-[6rem]"
+            />
           </ImageMaskReveal>
 
           <div className="md:col-span-7 lg:pl-4">

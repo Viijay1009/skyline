@@ -71,3 +71,16 @@ tar -a -c -f dist/skyline-site-build.zip -C dist skyline-site
 ```
 
 On the server (Node.js 20+): unzip, create `.env` from `.env.example`, then `node server.js` (port 3000, or `PORT=…`). Keep it running with pm2 or the host's Node.js app manager, behind HTTPS. Do not use PowerShell's `Compress-Archive`: it drops the `.next` folder.
+
+## Hostinger (static HTML, no Node.js)
+
+`npm run build:hostinger` builds plain HTML into `dist/skyline-hostinger/` and zips it as `dist/skyline-hostinger.zip` (`scripts/build-hostinger.mjs`). Upload and extract it in `public_html`; `HOW-TO-UPLOAD.txt` inside the zip has the steps.
+
+How the static build differs from the Node build (switched by `STATIC_EXPORT=1` in `next.config.ts`):
+
+- **Appointment form** posts to `api/appointment.php` (`hosting/hostinger/api/`), the PHP twin of `app/api/appointments/route.node.ts`: same validation, rate limit, bot checks and JSON responses. It validates against `api/appointment-options.json`, generated at build time from the site's own data, and sends through PHP `mail()`, so no SMTP password is stored. Set the From and To addresses in `api/config.php` (blocked from the web by `api/.htaccess`).
+- **Redirects, security headers, caching, clean URLs and the 404 page** live in `hosting/hostinger/.htaccess` instead of `next.config.ts` and `proxy.node.ts`. Keep the redirects in both places in sync.
+- **File naming:** `*.node.ts` files (API route, proxy, Node robots/sitemap) are only built for Node; `*.static.ts` files only for the static export, which needs `dynamic = "force-static"` that Cache Components forbids. Cache Components and Partial Prefetching are off in the static build (not supported by export).
+- Images are served as-is (no optimiser on shared hosting).
+
+After upload, check the deep links listed above return 200, and send one test enquiry.

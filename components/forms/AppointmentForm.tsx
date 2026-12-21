@@ -22,6 +22,9 @@ import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label, Select, Textarea } from "@/components/ui/form-controls";
 import { cn } from "@/lib/utils";
 
+/** Node build: the Next.js API route. Static (Hostinger) build: the PHP handler beside the HTML. */
+const APPOINTMENT_ENDPOINT = process.env.NEXT_PUBLIC_APPOINTMENT_ENDPOINT || "/api/appointments";
+
 type Status =
   | { state: "idle" }
   | { state: "submitting" }
@@ -115,7 +118,7 @@ export function AppointmentForm({
   const onSubmit = async (values: AppointmentRequest) => {
     setStatus({ state: "submitting" });
     try {
-      const res = await fetch("/api/appointments", {
+      const res = await fetch(APPOINTMENT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, elapsedMs: Date.now() - mountedAt.current }),

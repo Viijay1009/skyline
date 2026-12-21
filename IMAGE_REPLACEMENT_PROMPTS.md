@@ -1,15 +1,15 @@
 # Image Replacement Prompts & Shoot Brief
 
-The site launches using only real Skyline assets, with **one visible placeholder** (section 0 below). The items below replace the weakest assets (740px stock department images, inconsistent doctor portraits). **Never generate images of doctors, patients or staff presented as real Skyline people.** Use AI generation only for abstract or environmental imagery, and label it internally as illustrative.
+The site launches using only real Skyline assets, with no visible placeholders. The items below replace the weakest assets (740px stock department images, inconsistent doctor portraits). **Never generate images of doctors, patients or staff presented as real Skyline people.** Use AI generation only for abstract or environmental imagery, and label it internally as illustrative.
 
-## 0. Open placeholder — home "Who we are" photo
+## 0. Home "Who we are" photo (in use: `public/images/site/hospital-front.webp`)
 
-`components/home/IntroStatement.tsx` shows an `ImagePlaceholder` (dashed teal box with size and brief) until this photo is supplied.
+An AI-enhanced front view of the real building, made from `media-source/hospital-exterior-reference.jpg`; the source PNG is `media-source/Skyline Healthcare Façade.png`. 1200 × 1500 px (4:5), WebP.
 
-- **Size:** 1200 × 1500 px (4:5 portrait), WebP; supply the original at ≥ 2000 × 2500 px.
-- **Brief:** real photograph, taken on site: a Skyline maternity room in soft morning light — made bed with ivory linen, a newborn cot beside it, window light, teal and ivory tones, uncluttered. No identifiable patients.
-- **Alt text:** "A calm maternity room at Skyline Healthcare in morning light".
-- **To swap:** save as `public/images/site/who-we-are.webp` and replace `<ImagePlaceholder … />` with `<Image src="/images/site/who-we-are.webp" alt={WHO_WE_ARE_IMAGE.alt} width={1200} height={1500} sizes="(min-width: 1024px) 40vw, 100vw" className="w-full rounded-[2rem] rounded-tr-[6rem] object-cover" />`.
+- **Retouched:** the generator invented a phone number on the lower sign ("+91 90088 81920 / 95133 19532") and changed the logo tagline to "SKYLINE CARES". Both were painted out with the sign colour. Check any re-export letter by letter against the real signage.
+- **To confirm on site:** the ground floor (glass entrance, steps, planters) was not in the reference and was drawn by the generator. Replace it, or crop above it, if it doesn't match the real entrance.
+- **Labelling:** note internally that this is an AI-enhanced image of the real building.
+- The earlier brief for this slot (a maternity room, real photograph taken on site) is still a good alternative.
 
 ## 0b. Home hero — the hospital building (AI-enhanced from the real building)
 

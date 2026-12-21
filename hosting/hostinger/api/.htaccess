@@ -1,0 +1,5 @@
+# Only appointment.php (and the public options file) may be requested from this folder.
+<FilesMatch "^(config\.php|\.ht.*)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

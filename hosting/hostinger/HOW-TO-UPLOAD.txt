@@ -1,0 +1,22 @@
+Skyline Healthcare website: upload to Hostinger
+================================================
+
+1. Hostinger hPanel → Websites → your domain → File Manager → open public_html.
+   Back up or delete the old WordPress files first (keep a copy).
+2. Upload skyline-hostinger.zip into public_html and choose Extract.
+   index.html, .htaccess, api/, _next/ and so on must sit directly in public_html,
+   not inside a sub-folder. (.htaccess is a hidden file; that's normal.)
+3. Hostinger → Emails: create a mailbox such as noreply@skylinehealthcare.in.
+4. In File Manager, edit public_html/api/config.php:
+     'from'               → the mailbox from step 3
+     'notification_email' → the inbox that should receive appointment enquiries
+     'rate_limit_salt'    → any random text
+   No password is needed; the form sends through Hostinger's mail server.
+5. Hostinger → Advanced → PHP Configuration: PHP 8.1 or newer.
+6. Turn on SSL for the domain (Hostinger → Security → SSL) so https:// works.
+
+Check after uploading (each should open, not show "Not found"):
+  /   /about   /doctors   /doctors/dr-asvatha-v-c   /departments/paediatrics-neonatology
+  /appointment   /sitemap.xml
+Then send one test enquiry from /appointment and confirm it arrives in the inbox.
+Delete this file from public_html when you're done (it's harmless if left).
