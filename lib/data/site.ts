@@ -50,6 +50,10 @@ export const stats = [
 export const roundTheClock =
   "We are committed to being there when you need us most — offering 24/7 inpatient services and emergency care for pregnant women, sick newborns, children, and gastrointestinal emergencies.";
 
+/** skylinehealthcare.in, "Our Values" (the live site says "Skyline Clinic"; the hospital's name is used here). */
+export const valuesIntro =
+  "At Skyline Healthcare, our core values guide everything we do. We are committed to delivering safe, ethical, and compassionate healthcare while maintaining the highest standards of medical excellence. Every patient is treated with dignity, respect, and personalized attention.";
+
 export const values = [
   {
     title: "Compassion",

@@ -243,18 +243,17 @@ test.describe("doctors directory", () => {
 });
 
 test.describe("mother and child journey", () => {
-  test("stages switch with click and arrow keys", async ({ page }) => {
+  test("shows all four stages, their services and specialists, and lights the stops on scroll", async ({ page }) => {
     await page.goto("/?intro=0");
     const section = page.locator('section[aria-labelledby="mother-child-heading"]');
-    const tabs = section.getByRole("tab");
-    await expect(tabs).toHaveCount(4);
-    await expect(section.getByRole("tabpanel")).toContainText("Preconception Counseling");
-    await tabs.nth(2).click();
-    await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
-    await expect(section.getByRole("tabpanel")).toContainText("Caesarean Section");
-    await page.keyboard.press("ArrowRight");
-    await expect(tabs.nth(3)).toBeFocused();
-    await expect(section.getByRole("tabpanel")).toContainText("Postpartum Health Check-ups");
+    await expect(section.getByRole("heading", { level: 3 })).toHaveText(["Pregnancy", "Labour & delivery", "Postnatal care", "Newborn care"]);
+    for (const item of ["Preconception Counseling", "Caesarean Section (C-Section)", "Postpartum Health Check-ups", "Routine Newborn Examination"]) {
+      await expect(section.getByText(item, { exact: true })).toBeAttached();
+    }
+    await expect(section.getByRole("link", { name: /Dr\. Niveditha Amilthan/ })).toBeAttached();
+    await expect(section.getByRole("link", { name: /Dr\. Asvatha V C/ })).toBeAttached();
+    await section.evaluate((el) => el.scrollIntoView({ block: "end" }));
+    await expect(section.locator("[data-stop].is-lit")).toHaveCount(4);
   });
 });
 
@@ -287,4 +286,24 @@ test("round-the-clock section shows Kolathur time and both call numbers", async 
   await expect(section.getByText(/^\d{1,2}:\d{2}\s?(am|pm)$/i)).toBeAttached();
   await expect(section.locator('a[href="tel:+919080520121"]')).toHaveCount(1);
   await expect(section.locator('a[href^="tel:"]')).toHaveCount(2);
+});
+
+test.describe("awards", () => {
+  test("shows the award details and loads the film only when asked", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator('section[aria-labelledby="awards-heading"]');
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(/Best Women & Child Hospital/);
+    await expect(section.getByText("Healthcare Excellence Award", { exact: true })).toBeAttached();
+    await expect(section.getByText("News 7 Tamil", { exact: true })).toBeAttached();
+    await expect(section.locator("video")).toHaveCount(0);
+    await section.scrollIntoViewIfNeeded();
+    await section.getByRole("button", { name: "Play the award film" }).click();
+    await expect(section.locator('video[src="/videos/award-film.mp4"]')).toHaveCount(1);
+  });
+
+  test("award and gallery media are served", async ({ request }) => {
+    for (const path of ["/videos/award-film.mp4", "/images/awards/award-stage.webp", "/images/gallery/team.webp"]) {
+      expect((await request.get(path)).status(), path).toBe(200);
+    }
+  });
 });

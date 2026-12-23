@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IntroAnimation } from "@/components/motion/IntroAnimation";
 import { CinematicHero } from "@/components/home/CinematicHero";
 import { IntroStatement } from "@/components/home/IntroStatement";
+import { Awards } from "@/components/home/Awards";
 import { DepartmentShowcase } from "@/components/home/DepartmentShowcase";
 import { MotherAndChild } from "@/components/home/MotherAndChild";
 import { NicuSpotlight } from "@/components/home/NicuSpotlight";
@@ -16,7 +17,10 @@ import { LocationBlock } from "@/components/shared/LocationBlock";
 import { site } from "@/lib/data/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Skyline Healthcare | Maternity & Children’s Hospital in Kolathur, Chennai" },
+  title: {
+    absolute:
+      "Skyline Healthcare | Maternity & Children’s Hospital in Kolathur, Chennai",
+  },
   description: `${site.description} Obstetrics, paediatrics, neonatology, surgery and more.`,
   alternates: { canonical: "/" },
 };
@@ -27,6 +31,7 @@ export default function HomePage() {
       <IntroAnimation />
       <CinematicHero />
       <IntroStatement />
+      <Awards />
       <DepartmentShowcase />
       <MotherAndChild />
       <NicuSpotlight />

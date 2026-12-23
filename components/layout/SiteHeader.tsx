@@ -206,11 +206,11 @@ export function SiteHeader() {
                           className="group relative flex flex-col justify-end overflow-hidden rounded-2xl p-5 text-white"
                         >
                           <Image
-                            src="/images/hero-frames/nicu-sm.webp"
+                            src="/images/departments/paediatrics-neonatology-banner.webp"
                             alt=""
                             fill
-                            sizes="240px"
-                            className="object-cover transition-transform duration-700 group-hover:scale-105"
+                            sizes="320px"
+                            className="object-cover object-[58%_30%] transition-transform duration-700 group-hover:scale-105"
                           />
                           <span className="absolute inset-0 bg-gradient-to-t from-navy-950/90 to-navy-950/10" />
                           <span className="relative text-xs uppercase tracking-[0.2em] text-champagne">8 specialities</span>

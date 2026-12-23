@@ -6,33 +6,73 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ImageMaskReveal } from "@/components/motion/ImageMaskReveal";
 import { cn } from "@/lib/utils";
 
-const tiles: { slug: string; className: string }[] = [
-  { slug: "operation-theatre", className: "md:col-span-7 md:row-span-2 aspect-[4/3] md:aspect-auto" },
-  { slug: "recovery-ward", className: "md:col-span-5 aspect-[16/10]" },
-  { slug: "inpatient-room", className: "md:col-span-5 aspect-[16/10]" },
-  { slug: "monitoring-area", className: "md:col-span-6 aspect-[16/10]" },
-  { slug: "pharmacy", className: "md:col-span-6 aspect-[16/10]" },
-];
+/** The theatre leads with its caption beside it; the other four sit two by two beneath. */
+const FEATURE = "operation-theatre";
+const REST = ["recovery-ward", "inpatient-room", "monitoring-area", "pharmacy"];
 
-function Tile({ facility, className, index }: { facility: Facility; className: string; index: number }) {
+/**
+ * A facility frame shown whole at the film's 2.37:1, so the beds and equipment along the lower edge stay
+ * in view; the caption sits under (or beside) the photo instead of over it.
+ */
+function Frame({
+  facility,
+  sizes,
+  delay,
+  className,
+}: {
+  facility: Facility;
+  sizes: string;
+  delay: number;
+  className?: string;
+}) {
   return (
-    <ImageMaskReveal className={cn("group rounded-[1.75rem]", index === 0 && "md:rounded-tl-[6rem]", className)} delay={index * 0.06}>
+    <ImageMaskReveal
+      className={cn(
+        "aspect-[2400/1013] rounded-[1.5rem] bg-teal-50 lg:rounded-[1.75rem]",
+        className,
+      )}
+      delay={delay}
+    >
       <div className="absolute inset-0">
-        <Image src={facility.image} alt={facility.alt} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" />
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
-        <h3 className="font-display text-xl font-semibold md:text-2xl">{facility.name}</h3>
-        <p className="mt-2 max-w-md text-sm leading-relaxed text-white/80">{facility.description}</p>
+        <Image
+          src={facility.image}
+          alt={facility.alt}
+          fill
+          sizes={sizes}
+          className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
+        />
       </div>
     </ImageMaskReveal>
   );
 }
 
-/** Bento of the clinical spaces, using frames from Skyline's own facility tour. */
-export function Infrastructure() {
+function Caption({
+  facility,
+  className,
+}: {
+  facility: Facility;
+  className?: string;
+}) {
   return (
-    <section className="bg-mist py-24 md:py-32" aria-labelledby="infrastructure-heading">
+    <div className={className}>
+      <h3 className="font-display text-xl font-semibold text-navy-800 md:text-2xl">
+        {facility.name}
+      </h3>
+      <p className="mt-2 max-w-md leading-relaxed text-slate">
+        {facility.description}
+      </p>
+    </div>
+  );
+}
+
+/** The clinical spaces, using frames from Skyline's own facility tour. */
+export function Infrastructure() {
+  const lead = getFacility(FEATURE);
+  return (
+    <section
+      className="bg-mist py-24 md:py-32"
+      aria-labelledby="infrastructure-heading"
+    >
       <div className="container-x">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
@@ -41,15 +81,44 @@ export function Infrastructure() {
             title="State-of-the-art facilities, *real and ready.*"
             lede="Every image here is taken from our own facility tour — the spaces you will see when you walk through our doors."
           />
-          <Link href="/facilities" className="group inline-flex shrink-0 items-center gap-2 font-semibold text-teal-700">
-            <span className="border-b border-current pb-0.5">Explore facilities</span>
+          <Link
+            href="/facilities"
+            className="group inline-flex shrink-0 items-center gap-2 font-semibold text-teal-700"
+          >
+            <span className="border-b border-current pb-0.5">
+              Explore facilities
+            </span>
             <ArrowUpRight className="size-4" aria-hidden />
           </Link>
         </div>
-        <div className="mt-14 grid gap-4 md:grid-cols-12 md:gap-5">
-          {tiles.map((t, i) => {
-            const facility = getFacility(t.slug);
-            return facility ? <Tile key={t.slug} facility={facility} className={t.className} index={i} /> : null;
+        {lead && (
+          <figure className="group mt-14 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <Frame
+              facility={lead}
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              delay={0}
+              className="lg:col-span-8"
+            />
+            <figcaption className="lg:col-span-4 lg:pb-2">
+              <Caption facility={lead} />
+            </figcaption>
+          </figure>
+        )}
+        <div className="mt-12 grid gap-x-5 gap-y-10 md:grid-cols-2 lg:mt-16 lg:gap-x-8 lg:gap-y-14">
+          {REST.map((slug, i) => {
+            const facility = getFacility(slug);
+            return facility ? (
+              <figure key={slug} className="group">
+                <Frame
+                  facility={facility}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  delay={(i % 2) * 0.08}
+                />
+                <figcaption className="mt-5">
+                  <Caption facility={facility} />
+                </figcaption>
+              </figure>
+            ) : null;
           })}
         </div>
       </div>

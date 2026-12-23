@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { departments } from "@/lib/data/departments";
-import { getDoctorsByDepartment } from "@/lib/data/doctors";
 import { PageHero } from "@/components/shared/PageHero";
 import { StaggerAnimation } from "@/components/motion/StaggerAnimation";
 import { AppointmentBand } from "@/components/shared/AppointmentBand";
@@ -23,17 +22,21 @@ export default function DepartmentsPage() {
         eyebrow="Departments"
         title={
           <>
-            Comprehensive care for <span className="accent-serif text-teal-700">every stage of life.</span>
+            Comprehensive care for <span className="accent-serif text-champagne">every stage of life.</span>
           </>
         }
         lede="At Skyline Healthcare, we provide comprehensive and specialized healthcare services designed to meet the unique needs of every patient — with modern facilities and experienced specialists."
         crumbs={[{ name: "Departments", href: "/departments" }]}
+        image={{
+          src: "/images/site/hospital-exterior.webp",
+          alt: "The Skyline Healthcare building in Kolathur, Chennai, with its signboard",
+          position: "60% 70%",
+        }}
       />
 
       <section className="pb-8" aria-label="All departments">
         <StaggerAnimation as="ul" className="container-x grid gap-5 md:grid-cols-2 xl:grid-cols-3" stagger={0.07}>
           {departments.map((d, i) => {
-            const team = getDoctorsByDepartment(d.slug);
             const feature = i === 0 || i === 1;
             return (
               <li key={d.slug} className={cn(feature && "xl:col-span-1")}>
@@ -57,9 +60,7 @@ export default function DepartmentsPage() {
                     <h2 className="font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-teal-700">{d.name}</h2>
                     <p className="mt-3 flex-1 leading-relaxed text-slate">{d.summary}</p>
                     <div className="mt-6 flex items-center justify-between border-t border-line pt-5 text-sm">
-                      <span className="text-slate">
-                        {team.length > 0 ? `${team.length} specialist${team.length > 1 ? "s" : ""}` : "Specialist consultation by appointment"}
-                      </span>
+                      <span className="font-semibold text-teal-700">View department</span>
                       <span className="grid size-10 place-items-center rounded-full border border-line transition-all group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white">
                         <ArrowUpRight className="size-4" aria-hidden />
                       </span>

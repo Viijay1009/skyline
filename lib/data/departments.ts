@@ -26,7 +26,7 @@ export type Department = {
   closing: string;
   image: string;
   imageAlt: string;
-  /** A frame from Skyline's own facility footage used as the cinematic page hero, where one fits. */
+  /** The page-hero photo: the department’s own high-resolution image (Real-ESRGAN upscale). */
   heroImage: string;
   heroAlt: string;
   serviceGroups: readonly ServiceGroup[];
@@ -39,7 +39,6 @@ export type Department = {
 };
 
 const deptImage = (slug: DepartmentSlug) => `/images/departments/${slug}.webp`;
-const frame = (name: string) => `/images/hero-frames/${name}.webp`;
 
 export const departments: readonly Department[] = [
   {
@@ -56,8 +55,8 @@ export const departments: readonly Department[] = [
       "Our obstetricians provide complete maternity care, ensuring the health and well-being of both mother and child throughout pregnancy.",
     image: deptImage("obstetrics-gynaecology"),
     imageAlt: "Obstetrician performing an ultrasound for an expectant mother",
-    heroImage: frame("labour-room"),
-    heroAlt: "Labour room at Skyline Healthcare",
+    heroImage: deptImage("obstetrics-gynaecology"),
+    heroAlt: "Obstetrician performing an ultrasound for an expectant mother",
     emergency: "24/7 inpatient and emergency care for pregnant women.",
     serviceGroups: [
       {
@@ -197,8 +196,8 @@ export const departments: readonly Department[] = [
       "At Skyline Healthcare, we are committed to providing comprehensive paediatric and neonatal services that promote healthy growth, early diagnosis, timely treatment, and lifelong well-being for every child.",
     image: deptImage("paediatrics-neonatology"),
     imageAlt: "Newborn baby holding a caregiver’s finger in a neonatal unit",
-    heroImage: frame("nicu"),
-    heroAlt: "Level 3 Neonatal ICU at Skyline Healthcare",
+    heroImage: "/images/departments/paediatrics-neonatology-banner.webp",
+    heroAlt: "Newborn baby holding a caregiver’s finger in a neonatal unit",
     emergency: "24/7 inpatient and emergency care for sick newborns and children.",
     serviceGroups: [
       {
@@ -348,8 +347,8 @@ export const departments: readonly Department[] = [
       "At Skyline Healthcare, our Gastroenterology team is dedicated to delivering comprehensive digestive healthcare through accurate diagnosis, advanced treatment options, and personalized care, helping patients maintain lifelong digestive wellness.",
     image: deptImage("gastroenterology"),
     imageAlt: "Gastroenterologist reviewing notes beside an illustration of the stomach",
-    heroImage: frame("monitoring-area"),
-    heroAlt: "Monitoring area at Skyline Healthcare",
+    heroImage: deptImage("gastroenterology"),
+    heroAlt: "Gastroenterologist reviewing notes beside an illustration of the stomach",
     emergency: "24/7 emergency care for gastrointestinal emergencies.",
     serviceGroups: [
       {
@@ -464,8 +463,8 @@ export const departments: readonly Department[] = [
       "At Skyline Healthcare, our General & GI Surgery team is committed to providing advanced surgical care through precise diagnosis, modern surgical techniques, and comprehensive post-operative support, ensuring safe treatment and faster recovery for every patient.",
     image: deptImage("general-gi-surgery"),
     imageAlt: "Surgical team operating with patient monitoring in place",
-    heroImage: frame("operation-theatre"),
-    heroAlt: "Operation theatre at Skyline Healthcare",
+    heroImage: deptImage("general-gi-surgery"),
+    heroAlt: "Surgical team operating with patient monitoring in place",
     emergency: "24/7 emergency care for gastrointestinal emergencies.",
     serviceGroups: [
       {
@@ -579,8 +578,8 @@ export const departments: readonly Department[] = [
       "At Skyline Healthcare, our Orthopaedics & Trauma team is dedicated to delivering advanced bone, joint, and trauma care through accurate diagnosis, modern surgical techniques, and comprehensive rehabilitation, helping patients recover faster and regain an active lifestyle.",
     image: deptImage("orthopaedics-trauma"),
     imageAlt: "Orthopaedic specialist examining a patient’s ankle",
-    heroImage: frame("operation-theatre"),
-    heroAlt: "Operation theatre at Skyline Healthcare",
+    heroImage: deptImage("orthopaedics-trauma"),
+    heroAlt: "Orthopaedic specialist examining a patient’s ankle",
     serviceGroups: [
       {
         title: "General Orthopaedic Care",
@@ -785,8 +784,8 @@ export const departments: readonly Department[] = [
       "At Skyline Healthcare, our Cardiology team is dedicated to delivering advanced cardiac care through early diagnosis, modern treatment options, and comprehensive preventive care, helping patients achieve better heart health and long-term well-being.",
     image: deptImage("cardiology"),
     imageAlt: "Doctor measuring a patient’s blood pressure",
-    heroImage: frame("monitoring-area"),
-    heroAlt: "Monitoring area at Skyline Healthcare",
+    heroImage: deptImage("cardiology"),
+    heroAlt: "Doctor measuring a patient’s blood pressure",
     serviceGroups: [
       {
         title: "General Cardiology Care",
@@ -884,8 +883,8 @@ export const departments: readonly Department[] = [
       "At Skyline Healthcare, our Anesthesiology team is dedicated to ensuring the highest standards of patient safety, comfort, and pain management through expert anaesthesia care, advanced monitoring, and comprehensive perioperative support.",
     image: deptImage("anesthesiology"),
     imageAlt: "Anaesthesiologist positioning an oxygen mask on a surgical patient",
-    heroImage: frame("recovery-ward"),
-    heroAlt: "Pre-operative and post-operative recovery area at Skyline Healthcare",
+    heroImage: deptImage("anesthesiology"),
+    heroAlt: "Anaesthesiologist positioning an oxygen mask on a surgical patient",
     serviceGroups: [
       {
         title: "Pre-Anaesthesia Care",
